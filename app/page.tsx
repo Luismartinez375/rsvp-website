@@ -60,20 +60,12 @@ export default function Home() {
   // Main view - composed of smaller view components
   return (
     <div className="min-h-screen bg-linear-to-br from-rose-50 via-white to-pink-50">
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4">
         {/* Hero Section View Component */}
         <HeroSection 
           weddingDetails={weddingDetails}
           daysUntilWedding={getDaysUntilWedding()}
         />
-
-        {/* Event Details View Component */}
-        <EventDetails 
-          weddingDetails={weddingDetails}
-          formatDate={formatDate}
-          formatTime={formatTime}
-        />
-
         {/* RSVP Section View Component */}
         <RSVPSection 
           weddingDetails={weddingDetails}

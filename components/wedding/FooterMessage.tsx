@@ -6,7 +6,7 @@ interface FooterMessageProps {
 
 export function FooterMessage({ weddingDetails }: FooterMessageProps) {
   return (
-    <section className="py-12 text-center">
+    <section className="pb-12 text-center">
       <div className="max-w-xl mx-auto">
         <p className="text-lg text-gray-600 italic font-light leading-relaxed">
           "{weddingDetails.details.quote}"

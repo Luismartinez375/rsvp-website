@@ -7,26 +7,26 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, Calendar, MapPin, Clock, Users, Phone, Mail } from 'lucide-react';
 import Link from 'next/link';
-
-interface Props {
-  params: {
-    householdId: string;
-  };
-}
-
-export default function RSVPConfirmationPage({ params }: Props) {
+export default function RSVPConfirmationPage({
+  params,
+}: {
+  params: Promise<{ householdId: string }>
+}) {
   const [household, setHousehold] = useState<Household | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    loadHousehold();
-  }, [params.householdId]);
+    params.then(({ householdId }) => {
+      loadHousehold(householdId);
+    }); // Ensure params is resolved
+  
+  }, []);
 
-  const loadHousehold = async () => {
+  const loadHousehold = async (householdId: string) => {
     try {
       setLoading(true);
-      const householdData = await weddingAPI.getHouseholdById(params.householdId);
+      const householdData = await weddingAPI.getHouseholdById(householdId);
       
       if (!householdData) {
         setError('Invitation not found.');

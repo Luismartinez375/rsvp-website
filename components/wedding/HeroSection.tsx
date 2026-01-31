@@ -10,7 +10,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ weddingDetails, daysUntilWedding }: HeroSectionProps) {
   return (
-    <section className="text-center py-16 lg:py-24">
+    <section className="text-center pt-10">
       <div className="max-w-4xl mx-auto">
         {/* Heart Icon */}
         <div className="mb-6 flex justify-center">
@@ -30,16 +30,9 @@ export function HeroSection({ weddingDetails, daysUntilWedding }: HeroSectionPro
         </p>
         
         {/* Save the Date Badge */}
-        <Badge variant="secondary" className="mb-4 text-lg px-6 py-2 bg-rose-100 text-rose-800 hover:bg-rose-200">
-          Save the Date
+        <Badge variant="secondary" className="mb-4 text-lg px-6 py-2 bg-rose-100 text-rose-800">
+         {daysUntilWedding} days to go! 💕
         </Badge>
-        
-        {/* Days countdown */}
-        {daysUntilWedding > 0 && (
-          <p className="text-sm text-gray-500 mt-2">
-            {daysUntilWedding} days to go! 💕
-          </p>
-        )}
       </div>
     </section>
   );

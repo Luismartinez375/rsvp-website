@@ -1,6 +1,6 @@
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { User, Mail, MapPin } from 'lucide-react';
 import { GuestLookupRequest } from '@/models/wedding';
 
@@ -49,26 +49,28 @@ export function GuestLookupForm({ formData, onInputChange }: GuestLookupFormProp
         <Label className="text-base font-medium">
           How would you like to verify your identity? *
         </Label>
-        <RadioGroup
+        <Select 
           value={formData.identifierType}
           onValueChange={(value) => onInputChange('identifierType', value)}
-          className="space-y-3"
         >
-          <div className="flex items-center space-x-3 p-3 border rounded-lg">
-            <RadioGroupItem value="email" id="email-option" />
-            <Label htmlFor="email-option" className="flex items-center gap-2 cursor-pointer">
-              <Mail className="h-4 w-4 text-rose-600" />
-              Email Address
-            </Label>
-          </div>
-          <div className="flex items-center space-x-3 p-3 border rounded-lg">
-            <RadioGroupItem value="zipCode" id="zip-option" />
-            <Label htmlFor="zip-option" className="flex items-center gap-2 cursor-pointer">
-              <MapPin className="h-4 w-4 text-rose-600" />
-              Zip Code
-            </Label>
-          </div>
-        </RadioGroup>
+          <SelectTrigger className="text-lg w-full p-3">
+            <SelectValue placeholder="Choose verification method" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="email">
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-rose-600" />
+                Email Address
+              </div>
+            </SelectItem>
+            <SelectItem value="zipCode">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-rose-600" />
+                Zip Code
+              </div>
+            </SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       {/* Identifier Input */}

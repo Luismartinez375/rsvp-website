@@ -72,7 +72,7 @@ export default function HouseholdRSVPPage({
 
   return (
     <div className="min-h-screen bg-linear-to-br from-rose-50 via-white to-pink-50 py-8">
-      <div className="container mx-auto px-4 max-w-2xl">
+      <div className="container mx-auto max-md:px-2 px-4 max-w-2xl">
         {/* Header */}
         <div className="mb-8">
           <Link href="/rsvp" className="inline-flex items-center text-rose-600 hover:text-rose-700 mb-4">
@@ -93,7 +93,7 @@ export default function HouseholdRSVPPage({
         <ErrorDisplay error={error} />
 
         {/* RSVP Form */}
-        <Card className="p-8">
+        <Card className="p-8 max-md:p-2">
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Guest List Form Component */}
             <GuestListForm 

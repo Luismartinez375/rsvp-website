@@ -9,7 +9,6 @@ import { ArrowLeft } from 'lucide-react';
 import { GuestLookupForm } from '@/components/wedding/GuestLookupForm';
 import { GuestLookupActions } from '@/components/wedding/GuestLookupActions';
 import { ErrorDisplay } from '@/components/wedding/ErrorDisplay';
-import { TestDataDisplay } from '@/components/wedding/TestDataDisplay';
 import Link from 'next/link';
 
 export default function RSVPLookupPage() {
@@ -95,9 +94,6 @@ export default function RSVPLookupPage() {
             </div>
           </form>
         </Card>
-
-        {/* Test Data Display Component */}
-        <TestDataDisplay />
       </div>
     </div>
   );
